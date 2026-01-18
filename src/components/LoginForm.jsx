@@ -1,0 +1,68 @@
+import React, { useState } from 'react';
+import { apiUrl } from '../apiBase';
+
+export default function LoginForm({ setLoggedIn, onShowSignup }) {
+  const [loginEmail, setLoginEmail] = useState("");
+  const [loginPassword, setLoginPassword] = useState("");
+  const [loginLoading, setLoginLoading] = useState(false);
+  const [loginError, setLoginError] = useState("");
+  const handleLogin = async (e) => {
+    e.preventDefault();
+    setLoginLoading(true);
+    setLoginError("");
+    try {
+      const res = await fetch(apiUrl('/api/login.php'), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: 'include',
+        body: JSON.stringify({ email: loginEmail, password: loginPassword })
+      });
+      const data = await res.json();
+      if (data.success) {
+        setLoginError("");
+        setLoggedIn(true);
+      } else {
+        setLoginError(data.message || "Login failed");
+      }
+    } catch (err) {
+      setLoginError("Network error");
+    }
+    setLoginLoading(false);
+  };
+
+
+  return (
+    <form className="card" onSubmit={handleLogin}>
+      <h2>Login</h2>
+      <input
+        type="email"
+        id="login_email"
+        name="email"
+        placeholder="Email"
+        value={loginEmail}
+        onChange={e => setLoginEmail(e.target.value)}
+        required
+        autoComplete="email"
+      />
+      <input
+        type="password"
+        id="login_password"
+        name="password"
+        placeholder="Password"
+        value={loginPassword}
+        onChange={e => setLoginPassword(e.target.value)}
+        required
+        autoComplete="current-password"
+      />
+      <button type="submit" disabled={loginLoading}>
+        {loginLoading ? "Logging in..." : "Login"}
+      </button>
+      {loginError && <div className="error">{loginError}</div>}
+      <div style={{ marginTop: "1em" }}>
+        <button type="button" onClick={onShowSignup}>
+          Sign Up
+        </button>
+      </div>
+    </form>
+  );
+}
