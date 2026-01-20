@@ -36,12 +36,11 @@ export default function SignupForm({ onBackToLogin }) {
     }
   };
 
-
-
   return (
     <form className="card" onSubmit={handleSignup}>
-      <h2 style={{ marginBottom: '1.5em', color: '#bc690f', fontSize: '2em', textAlign: 'center' }}>Sign Up</h2>
+      <div className="form-title">Sign Up</div>
       <input
+        className="form-input"
         type="text"
         id="signup_name"
         name="name"
@@ -52,6 +51,7 @@ export default function SignupForm({ onBackToLogin }) {
         autoComplete="name"
       />
       <input
+        className="form-input"
         type="email"
         id="signup_email"
         name="email"
@@ -62,6 +62,7 @@ export default function SignupForm({ onBackToLogin }) {
         autoComplete="email"
       />
       <input
+        className="form-input"
         type="password"
         id="signup_password"
         name="password"
@@ -71,16 +72,21 @@ export default function SignupForm({ onBackToLogin }) {
         required
         autoComplete="new-password"
       />
-      <button type="submit" disabled={signupLoading} style={{ width: '100%', marginBottom: '1em' }}>
+      <button type="submit" disabled={signupLoading}>
         {signupLoading ? "Creating Account..." : "Create Account"}
       </button>
-      {signupError && <div className="error" style={{ width: '100%', textAlign: 'center' }}>{signupError}</div>}
-      {signupSuccess && <div className="success" style={{ width: '100%', textAlign: 'center' }}>✅ Account created successfully! Please log in.</div>}
-      <div style={{ marginTop: "1.5em", textAlign: 'center' }}>
-        <button type="button" onClick={onBackToLogin} style={{ background: 'transparent', color: '#6366f1', border: 'none', cursor: 'pointer', textDecoration: 'underline' }}>
-          Back to Login
-        </button>
-      </div>
+      {signupError && <div className="error">{signupError}</div>}
+      {signupSuccess && <div className="success">✅ Account created successfully! Please log in.</div>}
+      <a
+        className="form-link"
+        href="#"
+        onClick={e => {
+          e.preventDefault();
+          onBackToLogin();
+        }}
+      >
+        Back to Login
+      </a>
     </form>
   );
 }

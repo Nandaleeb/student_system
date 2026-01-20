@@ -22,6 +22,9 @@ $allowed_prod = [
 if ($is_localhost || in_array($origin, $allowed_prod, true)) {
   header("Access-Control-Allow-Origin: $origin");
   header('Vary: Origin');
+} else if (empty($origin)) {
+  // Fallback for dev tools or direct requests without Origin header
+  header("Access-Control-Allow-Origin: http://localhost:5173");
 }
 
 header("Access-Control-Allow-Credentials: true");

@@ -1,5 +1,5 @@
 
-import '../src/App.css';
+/*import '../src/App.css';
 import StudentForm from './components/StudentForm';
 import StudentTable from './components/StudentTable';
 import "./App.css"
@@ -52,4 +52,4 @@ function TableEntry () {
     </div>
   );
 }
-export default TableEntry;
+export default TableEntry;*/

@@ -33,8 +33,9 @@ export default function LoginForm({ setLoggedIn, onShowSignup }) {
 
   return (
     <form className="card" onSubmit={handleLogin}>
-      <h2>Login</h2>
+      <div className="form-title">Login</div>
       <input
+        className="form-input"
         type="email"
         id="login_email"
         name="email"
@@ -45,6 +46,7 @@ export default function LoginForm({ setLoggedIn, onShowSignup }) {
         autoComplete="email"
       />
       <input
+        className="form-input"
         type="password"
         id="login_password"
         name="password"
@@ -58,11 +60,16 @@ export default function LoginForm({ setLoggedIn, onShowSignup }) {
         {loginLoading ? "Logging in..." : "Login"}
       </button>
       {loginError && <div className="error">{loginError}</div>}
-      <div style={{ marginTop: "1em" }}>
-        <button type="button" onClick={onShowSignup}>
-          Sign Up
-        </button>
-      </div>
+      <a
+        className="form-link"
+        href="#"
+        onClick={e => {
+          e.preventDefault();
+          onShowSignup();
+        }}
+      >
+        Don't have an account? Sign up
+      </a>
     </form>
   );
 }

@@ -1,0 +1,75 @@
+.grid4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.dashboard-card {
+  background: linear-gradient(135deg, #243f89 0%, #96ac31 100%);
+  border-radius: 16px;
+  box-shadow: 0 2px 16px rgba(99, 102, 241, 0.10);
+  padding: 1.5rem 1.8rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  min-height: 120px;
+  transition: box-shadow 0.2s, background 0.2s;
+  margin-bottom: 0;
+  color: #34070d;
+}
+
+.dashboard-card:hover {
+  box-shadow: 0 6px 24px  rgba(99, 102, 241, 0.18);
+  background: linear-gradient(135deg, #7d307e 0%, #5263a5 100%);
+  cursor: pointer;
+}
+
+.cardTitle {
+  color: hsl(240, 23%, 88%);
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 0.5em;
+  letter-spacing: 0.5px;
+}
+
+.cardValue {
+  font-size: 2rem;
+  font-weight: 800;
+  margin-top: 0.2em;
+  color: #180f35;
+}
+
+.cardMeta {
+  margin-top: 10px;
+  color: #edebea;
+  font-size: 16px;
+}
+.cardMeta strong {
+  color: #a22e2e;
+}
+
+/* Responsive adjustments for dashboard cards */
+@media (max-width: 1050px) {
+  .grid4 {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+
+  .dashboard-card {
+    padding: 1.2rem 1rem;
+  }
+}
+
+@media (max-width: 700px) {
+  .grid4 {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .dashboard-card {
+    padding: 1rem 0.7rem;
+  }
+}

@@ -1,9 +1,5 @@
 <?php
-// config/db.php
-
-// IMPORTANT (Hosting): update these values to match your hosting MySQL details.
-
-   $host     = "localhost";
+ $host     = "localhost";
   $db_name  = "student_system";
    $username = "root";
   $password = "";
@@ -20,3 +16,4 @@ try {
 } catch (PDOException $e) {
     die("DB connection failed: " . $e->getMessage());
 }
+if (!isset($pdo) || !$pdo) { error_log('PDO is null after connection attempt'); }

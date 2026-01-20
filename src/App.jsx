@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from 'react';
 import '../src/App.css';
 import Header from './components/Header';
@@ -8,6 +7,11 @@ import StudentForm from './components/StudentForm';
 import StudentTable from './components/StudentTable';
 import Dashboard from './Pages/Dashboard';
 import Students from './Pages/Students';
+import CreateStudent from './Pages/CreateStudent';
+import FeePage from './Pages/FeePage';
+import NewFeature from './Pages/NewFeature';
+import AppShell from './layout/appShell';
+import { Routes, Route, NavLink } from 'react-router-dom';
 import "./App.css"
 import { apiUrl } from './apiBase';
 
@@ -22,7 +26,6 @@ function App() {
   const [loggedIn, setLoggedIn] = useState(false);
   const [showSignup, setShowSignup] = useState(false);
   const [editingStudent, setEditingStudent] = useState(null);
-  const [page, setPage] = useState('dashboard'); // 'dashboard' or 'students'
 
   const fetchStudents = async () => {
     setLoading(true);
@@ -32,6 +35,7 @@ function App() {
         credentials: 'include'
       });
       const data = await res.json();
+      console.log('Fetched students:', data);
       if (Array.isArray(data)) {
         setStudents(data);
       } else if (data.students) {
@@ -83,41 +87,52 @@ function App() {
 
   return (
     <div className="page-wrapper">
-      <Header />
-      {loggedIn && (
-        <>
-          <nav className="navbar">
-            <button onClick={() => setPage('dashboard')} className={page === 'dashboard' ? 'active' : ''}>Dashboard</button>
-            <button onClick={() => setPage('students')} className={page === 'students' ? 'active' : ''}>Students</button>
-            <button className="logout-btn" onClick={handleLogout}>Logout</button>
-          </nav>
-          <div className="main-content">
-            {page === 'dashboard' && <Dashboard />}
-            {page === 'students' && (
-              <Students
-                students={students}
-                loading={loading}
-                error={error}
-                fetchStudents={fetchStudents}
-                editingStudent={editingStudent}
-                setEditingStudent={setEditingStudent}
-                setStudents={setStudents}
-              />
-            )}
-          </div>
-        </>
-      )}
+      {loggedIn && <Header />}
       {!loggedIn && !showSignup && (
-        <div className="login-backdrop">
+        <div className="login-container">
           <div className="modal-header">Student Management System</div>
           <LoginForm setLoggedIn={setLoggedIn} onShowSignup={() => setShowSignup(true)} />
         </div>
       )}
       {!loggedIn && showSignup && (
-        <div className="modal-backdrop">
+        <div className="signup-container">
           <div className="modal-header">Student Management System</div>
           <SignupForm onBackToLogin={() => setShowSignup(false)} />
         </div>
+      )}
+      {loggedIn && (
+        <>
+          <nav className="navbar">
+            <NavLink to="/dashboard" className={({ isActive }) => isActive ? 'active' : ''}>Dashboard</NavLink>
+            <NavLink to="/students" className={({ isActive }) => isActive ? 'active' : ''}>Attendance</NavLink>
+            <NavLink to="/create-student" className={({ isActive }) => isActive ? 'active' : ''}>Weekly Schedule</NavLink>
+            <NavLink to="/fees" className={({ isActive }) => isActive ? 'active' : ''}>Fees</NavLink>
+              <NavLink to="/performance-tracker" className={({ isActive }) => isActive ? 'active' : ''}>Performance Tracker</NavLink>
+            <button className="logout-btn" onClick={handleLogout}>Logout</button>
+          </nav>
+          <div className="main-content">
+            <Routes>
+              <Route path="/dashboard" element={<AppShell title="Dashboard"><Dashboard /></AppShell>} />
+              <Route path="/students" element={
+                <AppShell title="Attendance">
+                  <Students
+                    students={students}
+                    loading={loading}
+                    error={error}
+                    fetchStudents={fetchStudents}
+                    editingStudent={editingStudent}
+                    setEditingStudent={setEditingStudent}
+                    setStudents={setStudents}
+                  />
+                </AppShell>
+              } />
+              <Route path="/create-student" element={<AppShell title="Weekly Schedule"><CreateStudent fetchStudents={fetchStudents} /></AppShell>} />
+              <Route path="/fees" element={<AppShell title="Fees"><FeePage /></AppShell>} />
+                <Route path="/performance-tracker" element={<AppShell title="Performance Tracker"><NewFeature /></AppShell>} />
+              <Route path="*" element={<AppShell title="Dashboard"><Dashboard /></AppShell>} />
+            </Routes>
+          </div>
+        </>
       )}
     </div>
   );

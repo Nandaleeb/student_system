@@ -1,8 +1,19 @@
 // src/layout/AppShell.jsx
 import "./AppShell.css";
-import { Link } from "react-router-dom";
+import { NavLink, useLocation } from "react-router-dom";
 
 export default function AppShell({ title = "Dashboard", children }) {
+  const location = useLocation();
+  // Map routes to page titles
+  const routeTitles = {
+    "/": "Dashboard",
+    "/students": "Attendance",
+    "/students/new": "Weekly Schedule",
+    "/fees": "Fees",
+      "/performance-tracker": "Performance Tracker",
+  };
+  const pageTitle = routeTitles[location.pathname] || title;
+
   return (
     <div className="app">
       <aside className="sidebar">
@@ -15,10 +26,12 @@ export default function AppShell({ title = "Dashboard", children }) {
           </div>
         </div>
 
-        <nav>
-          <Link to="/">Dashboard</Link>
-          <Link to="/students">Students</Link>
-          <Link to="/students/new">Add Student</Link>
+        <nav className="nav">
+          <NavLink to="/" className={({ isActive }) => isActive ? "navItem active" : "navItem"}>Dashboard</NavLink>
+          <NavLink to="/students" className={({ isActive }) => isActive ? "navItem active" : "navItem"}>Attendance</NavLink>
+          <NavLink to="/create-student" className={({ isActive }) => isActive ? "navItem active" : "navItem"}>Weekly Schedule</NavLink>
+          <NavLink to="/fees" className={({ isActive }) => isActive ? "navItem active" : "navItem"}>Fees</NavLink>
+            <NavLink to="/performance-tracker" className={({ isActive }) => isActive ? "navItem active" : "navItem"}>Performance Tracker</NavLink>
         </nav>
 
         <div className="sidebarFooter">
@@ -28,12 +41,9 @@ export default function AppShell({ title = "Dashboard", children }) {
 
       <div className="main">
         <header className="topbar">
-          <div className="pageTitle">{title}</div>
+          <div className="pageTitle">{pageTitle}</div>
 
           <div className="topbarRight">
-            <div className="search">
-              <input id="search_students" name="search_students" placeholder="Search students..." />
-            </div>
             <div className="avatar">A</div>
           </div>
         </header>

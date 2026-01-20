@@ -82,6 +82,7 @@ export default function StudentForm({ onStudentAdded, editingStudent, onEditDone
         email: studentEmail,
         phone: phone,
       };
+      console.log('Submitting student:', body);
       const res = await fetch(apiUrl('/api/students_create.php'), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
