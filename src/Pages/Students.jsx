@@ -8,6 +8,15 @@ export default function Students({ students, loading, error, fetchStudents, edit
   const [sortKey, setSortKey] = useState("id");
   const [sortOrder, setSortOrder] = useState("desc");
   const [showPresentOnly, setShowPresentOnly] = useState(false);
+  const [attendance, setAttendance] = React.useState(() => {
+    const saved = localStorage.getItem('attendance');
+    return saved ? JSON.parse(saved) : {};
+  });
+
+  React.useEffect(() => {
+    localStorage.setItem('attendance', JSON.stringify(attendance));
+  }, [attendance]);
+
   // Simulate attendance status for demo (random for each student)
   const studentsWithAttendance = students.map(s => ({ ...s, present: s.present !== undefined ? s.present : Math.random() > 0.3 }));
 
@@ -30,6 +39,20 @@ export default function Students({ students, loading, error, fetchStudents, edit
       return a[sortKey] < b[sortKey] ? 1 : -1;
     }
   });
+
+  const handleSignIn = (student) => {
+    setAttendance(prev => ({
+      ...prev,
+      [student.id]: { ...(prev[student.id] || {}), signIn: new Date().toLocaleTimeString() }
+    }));
+  };
+
+  const handleSignOut = (student) => {
+    setAttendance(prev => ({
+      ...prev,
+      [student.id]: { ...(prev[student.id] || {}), signOut: new Date().toLocaleTimeString() }
+    }));
+  };
 
   return (
     <div className="centered-content">
@@ -75,7 +98,11 @@ export default function Students({ students, loading, error, fetchStudents, edit
           </label>
         </div>
         <StudentTable 
-          students={sorted} 
+          students={sorted.map(s => ({
+            ...s,
+            signIn: attendance[s.id]?.signIn,
+            signOut: attendance[s.id]?.signOut,
+          }))}
           loading={loading} 
           error={error} 
           onDelete={async (id) => {
@@ -95,6 +122,8 @@ export default function Students({ students, loading, error, fetchStudents, edit
             }
           }}
           onEdit={setEditingStudent}
+          onSignIn={handleSignIn}
+          onSignOut={handleSignOut}
         />
       </div>
     </div>

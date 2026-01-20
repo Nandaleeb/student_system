@@ -1,8 +1,7 @@
-
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 
-export default function StudentTable({ students, loading, error, onDelete, onEdit }) {
+export default function StudentTable({ students, loading, error, onDelete, onEdit, onSignIn, onSignOut }) {
   const navigate = useNavigate();
   return (
     <div className="table-container">
@@ -18,6 +17,8 @@ export default function StudentTable({ students, loading, error, onDelete, onEdi
               <th>Last Name</th>
               <th>Email</th>
               <th>Phone</th>
+              <th>Sign In</th>
+              <th>Sign Out</th>
               <th>Actions</th>
             </tr>
           </thead>
@@ -30,6 +31,30 @@ export default function StudentTable({ students, loading, error, onDelete, onEdi
                 <td>{student.last_name}</td>
                 <td>{student.email}</td>
                 <td>{student.phone}</td>
+                <td>
+                  <button
+                    className="edit-btn"
+                    style={{ marginBottom: 4 }}
+                    onClick={() => onSignIn && onSignIn(student)}
+                  >
+                    Sign In
+                  </button>
+                  <div style={{ fontSize: '0.85em', color: '#6366f1' }}>
+                    {student.signIn ? `At ${student.signIn}` : ''}
+                  </div>
+                </td>
+                <td>
+                  <button
+                    className="delete-btn"
+                    style={{ marginBottom: 4 }}
+                    onClick={() => onSignOut && onSignOut(student)}
+                  >
+                    Sign Out
+                  </button>
+                  <div style={{ fontSize: '0.85em', color: '#ef4444' }}>
+                    {student.signOut ? `At ${student.signOut}` : ''}
+                  </div>
+                </td>
                 <td>
                   <button className="edit-btn" style={{ marginRight: 8 }} onClick={() => onEdit(student)}>Edit</button>
                   <button className="delete-btn" onClick={() => onDelete(student.id)}>Delete</button>
