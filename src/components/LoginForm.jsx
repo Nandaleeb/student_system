@@ -17,15 +17,21 @@ export default function LoginForm({ setLoggedIn, onShowSignup }) {
         credentials: 'include',
         body: JSON.stringify({ email: loginEmail, password: loginPassword })
       });
-      const data = await res.json();
+      const raw = await res.text();
+      let data = {};
+      try {
+        data = JSON.parse(raw);
+      } catch {
+        data = { message: raw || 'Unexpected server response' };
+      }
       if (data.success) {
         setLoginError("");
         setLoggedIn(true);
       } else {
-        setLoginError(data.message || "Login failed");
+        setLoginError(data.message || data.error || "Login failed");
       }
     } catch (err) {
-      setLoginError("Network error");
+      setLoginError(err?.message || "Network error");
     }
     setLoginLoading(false);
   };

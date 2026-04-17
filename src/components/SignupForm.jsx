@@ -21,7 +21,13 @@ export default function SignupForm({ onBackToLogin }) {
         credentials: 'include',
         body: JSON.stringify({ name, email: signupEmail, password: signupPassword })
       });
-      const data = await res.json();
+      const raw = await res.text();
+      let data = {};
+      try {
+        data = JSON.parse(raw);
+      } catch {
+        data = { message: raw || 'Unexpected server response' };
+      }
       if (data.success) {
         setSignupSuccess(true);
         setSignupError("");
@@ -29,10 +35,10 @@ export default function SignupForm({ onBackToLogin }) {
         setSignupEmail("");
         setSignupPassword("");
       } else {
-        setSignupError(data.message || "Signup failed");
+        setSignupError(data.message || data.error || "Signup failed");
       }
     } catch (err) {
-      setSignupError("Network error");
+      setSignupError(err?.message || "Network error");
     }
   };
 
